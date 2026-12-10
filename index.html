@@ -289,48 +289,20 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; text-wrap: ba
 /* ---------- Work: one carousel per format ---------- */
 .work { position: relative; isolation: isolate; overflow: hidden; background: var(--surface); padding-block: 5.5rem 6rem; }
 .work > .wrap { position: relative; z-index: 1; }
-.px { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.px > div { position: absolute; inset: 0; }
+.px { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.px > div { position: absolute; inset: -30% 0; will-change: transform; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
 .px .l-grid { background-image: linear-gradient(var(--grid-dot) 1px, transparent 1px), linear-gradient(90deg, var(--grid-dot) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 15%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 50%, #000 15%, transparent 72%); }
-.px i { position: absolute; display: block; animation-play-state: paused; }
-.work.inview .px i { animation-play-state: running; }
-
-/* Gradient points: soft colour masses that morph on their own clock, independent of scrolling. */
-.px .b { background: radial-gradient(circle at 34% 30%, var(--c2), var(--c) 62%); filter: blur(77px); opacity: calc(var(--o, .5) * var(--blobs)); }
-.px .b1 { --c: var(--cyan); --c2: var(--violet); width: 520px; height: 500px; left: -7%; top: 8%; --o: .6; animation: morphA 23s ease-in-out infinite; }
-.px .b2 { --c: #c04df0; --c2: var(--violet); width: 480px; height: 470px; right: -6%; top: 38%; --o: .55; animation: morphB 29s ease-in-out -9s infinite; }
-.px .b3 { --c: var(--violet); --c2: #5b45f0; width: 450px; height: 440px; left: 32%; top: 72%; --o: .5; animation: morphC 26s ease-in-out -4s infinite; }
-.px .b4 { --c: #a77bff; --c2: #c04df0; width: 320px; height: 320px; right: 24%; top: 6%; --o: .4; animation: morphB 32s ease-in-out -15s infinite; }
-@keyframes morphA {
-  0%, 100% { border-radius: 58% 42% 38% 62% / 52% 36% 64% 48%; translate: 0 0; rotate: 0deg; scale: 1; }
-  33% { border-radius: 36% 64% 56% 44% / 64% 50% 50% 36%; translate: 70px -40px; rotate: 50deg; scale: 1.1; }
-  66% { border-radius: 50% 50% 32% 68% / 38% 64% 36% 62%; translate: -40px 60px; rotate: 110deg; scale: .92; }
-}
-@keyframes morphB {
-  0%, 100% { border-radius: 42% 58% 64% 36% / 46% 60% 40% 54%; translate: 0 0; rotate: 0deg; scale: 1; }
-  40% { border-radius: 62% 38% 40% 60% / 38% 44% 56% 62%; translate: -80px 30px; rotate: -60deg; scale: 1.12; }
-  72% { border-radius: 34% 66% 54% 46% / 60% 38% 62% 40%; translate: 30px -60px; rotate: -120deg; scale: .94; }
-}
-@keyframes morphC {
-  0%, 100% { border-radius: 50% 50% 60% 40% / 40% 56% 44% 60%; translate: 0 0; rotate: 0deg; scale: 1; }
-  30% { border-radius: 64% 36% 44% 56% / 52% 38% 62% 48%; translate: 60px 40px; rotate: 70deg; scale: .94; }
-  64% { border-radius: 38% 62% 62% 38% / 66% 48% 52% 34%; translate: -70px -30px; rotate: 140deg; scale: 1.1; }
-}
-
-/* Morph shapes in the purple range, under a light veil: they stay readable and still melt into the gradient. */
-.px .g {
-  background: linear-gradient(140deg, var(--c), var(--c2));
-  opacity: .6; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5), inset 0 -16px 34px rgba(255, 255, 255, .1), 0 0 60px -10px var(--c);
-}
-.px .g::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse 46% 30% at 30% 20%, rgba(255, 255, 255, .5), transparent 70%); }
-.px .g1 { --c: #8f6bff; --c2: #5b45f0; width: 300px; height: 280px; left: 3%; top: 13%; animation: morphB 21s ease-in-out -3s infinite; }
-.px .g2 { --c: #c04df0; --c2: #6a3df0; width: 250px; height: 235px; right: 5%; top: 40%; animation: morphA 25s ease-in-out -11s infinite; }
-.px .g3 { --c: #6a3df0; --c2: #a77bff; width: 210px; height: 200px; left: 14%; top: 66%; animation: morphC 19s ease-in-out -7s infinite; }
-.px .g4 { --c: #a77bff; --c2: #c04df0; width: 180px; height: 170px; right: 28%; top: 10%; animation: morphB 27s ease-in-out -16s infinite; }
-.px .g5 { --c: #5b45f0; --c2: #8f6bff; width: 190px; height: 180px; right: 22%; top: 78%; animation: morphC 23s ease-in-out -2s infinite; }
-.px .veil { -webkit-backdrop-filter: blur(13px) saturate(1.3); backdrop-filter: blur(13px) saturate(1.3); }
-@media (prefers-reduced-motion: reduce) { .px i { animation: none !important; } }
-
+.px i { position: absolute; display: block; }
+.px .b { border-radius: 50%; filter: blur(90px); opacity: calc(var(--o, .5) * var(--blobs)); }
+.px .b1 { width: 520px; height: 520px; background: var(--cyan); left: -8%; top: 14%; --o: .55; }
+.px .b2 { width: 480px; height: 480px; background: var(--pink); right: -6%; top: 42%; --o: .5; }
+.px .b3 { width: 440px; height: 440px; background: var(--violet); left: 30%; top: 70%; --o: .5; }
+.px .s { border: 2px solid; opacity: .32; }
+.px .s1 { width: 210px; height: 210px; border-radius: 50%; border-color: var(--violet); left: 5%; top: 20%; }
+.px .s2 { width: 150px; height: 150px; border-radius: 28px; border-color: var(--cyan); right: 7%; top: 36%; rotate: 18deg; }
+.px .s3 { width: 110px; height: 110px; border-radius: 50%; border-color: var(--pink); right: 16%; top: 74%; }
+.px .s4 { width: 90px; height: 90px; border-radius: 22px; border-color: var(--yellow); left: 12%; top: 64%; rotate: -14deg; }
+.px .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--cyan)); box-shadow: 0 0 18px var(--c, var(--cyan)); opacity: .7; }
 .work-top { margin-bottom: 3rem; }
 .work h2, .clients h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.05; }
 .work-top p { margin-top: 0.6rem; color: var(--muted); max-width: 32rem; }
@@ -404,7 +376,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; text-wrap: ba
   content: ""; position: absolute; left: 3%; right: 3%; top: 8px; z-index: -1; aspect-ratio: var(--ratio, 16 / 9);
   border-radius: 20px; pointer-events: none;
   background: linear-gradient(115deg, var(--c1), var(--c2), var(--c1), var(--c2), var(--c1)); background-size: 200% 100%;
-  filter: blur(20px); opacity: .42; transition: opacity .5s ease;
+  filter: blur(24px); opacity: .42; transition: opacity .5s ease;
 }
 .card.vis::before, .card:not(.live)::before { animation: glowMove 7s linear infinite, glowBreathe 5s ease-in-out infinite; }
 .card:hover::before, .card:focus-visible::before { opacity: .85; }
@@ -712,10 +684,9 @@ dialog.player::backdrop { background: rgba(8, 5, 24, .86); backdrop-filter: blur
 <main>
   <section class="work" id="work">
     <div class="px" aria-hidden="true">
-      <div><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i></div>
-      <div><i class="g g1"></i><i class="g g2"></i><i class="g g3"></i><i class="g g4"></i><i class="g g5"></i></div>
-      <div class="veil"></div>
-      <div class="l-grid"></div>
+      <div class="l-grid" data-f=".08"></div>
+      <div data-f=".2"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i></div>
+      <div data-f=".34"><i class="s s1"></i><i class="s s2"></i><i class="s s3"></i><i class="s s4"></i><i class="dot" style="left:22%;top:34%"></i><i class="dot" style="--c:var(--pink);right:26%;top:30%"></i><i class="dot" style="--c:var(--yellow);left:46%;top:84%"></i></div>
     </div>
     <div class="wrap">
       <div class="work-top rv">
@@ -930,9 +901,26 @@ $("#links").innerHTML = SITE.contacts.filter(c => c.url).map(c => `
   addEventListener("resize", () => { setBleed(); updateAll(); });
   const rails = [...document.querySelectorAll(".rail")];
 
-  /* The background morphs on its own clock; it only runs while the section is on screen. */
-  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(en => $("#work").classList.toggle("inview", en.isIntersecting)), { rootMargin: "100px" }).observe($("#work"));
-  else $("#work").classList.add("inview");
+  /* Parallax: the background layers drift slower than the videos, vertically with the page and sideways with the rows. */
+  const work = $("#work"), layers = [...work.querySelectorAll(".px > div")];
+  let sx = 0, queued = false;
+  function paint() {
+    queued = false;
+    const r = work.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const mid = r.top + r.height / 2 - innerHeight / 2;
+    layers.forEach(l => {
+      const f = parseFloat(l.dataset.f);
+      l.style.transform = `translate3d(${(-sx * f).toFixed(1)}px, ${(-mid * f).toFixed(1)}px, 0)`;
+    });
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  if (!reduce) {
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    $("#cats").addEventListener("scroll", e => { if (e.target.classList && e.target.classList.contains("track")) { sx = e.target.scrollLeft; queue(); } }, true);
+    queue();
+  }
 
   /* Filter chips: show one style at a time, or all of them. */
   const chips = [...document.querySelectorAll("#filters .chip")], secs = [...document.querySelectorAll(".cat")];
@@ -945,6 +933,7 @@ $("#links").innerHTML = SITE.contacts.filter(c => c.url).map(c => `
       sec.classList.remove("in");
       if (show) { void sec.offsetWidth; sec.classList.add("in"); sec.querySelector(".track").scrollLeft = 0; }
     });
+    sx = 0; queue();
     requestAnimationFrame(() => { setBleed(); updateAll(); });
   }));
 
