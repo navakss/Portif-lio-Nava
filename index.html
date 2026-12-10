@@ -348,27 +348,14 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; text-wrap: ba
 .track::-webkit-scrollbar { display: none; }
 .track.drag { scroll-snap-type: none; user-select: none; }
 @media (hover: hover) { .track { scroll-snap-type: none; } }
-.arrow {
-  position: absolute; top: 0; bottom: 0; z-index: 3; width: 84px;
-  display: flex; align-items: center; pointer-events: none;
-  opacity: 0; transition: opacity .25s ease;
-}
-.arrow.l { left: calc(-1 * var(--bleed, 0px)); justify-content: flex-start; padding-left: max(14px, env(safe-area-inset-left)); }
-.arrow.r { right: calc(-1 * var(--bleed, 0px)); justify-content: flex-end; padding-right: max(14px, env(safe-area-inset-right)); }
 .track { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); }
-.rail.fl .track { --fl: 96px; }
-.rail.fr .track { --fr: 96px; }
-.arrow.off { display: none; }
-.rail:hover .arrow, .rail:focus-within .arrow { opacity: 1; }
-.arrow button {
+.rail.fl .track { --fl: 40px; }
+.rail.fr .track { --fr: 40px; }
   pointer-events: auto; width: 46px; height: 46px; display: grid; place-items: center; padding: 0;
   color: var(--inv); background: var(--ink); border: 0; border-radius: 50%; cursor: pointer;
   box-shadow: 0 4px 0 var(--btn-edge), 0 14px 24px -8px rgba(0, 0, 0, .5);
   transition: transform .2s var(--ease), background .2s ease, color .2s ease;
 }
-.arrow button:hover { background: var(--accent); color: #fff; transform: scale(1.08); }
-.arrow button:active { transform: translateY(2px); }
-.arrow svg { width: 18px; height: 18px; }
 
 @keyframes glowMove { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
 @keyframes glowBreathe { 0%, 100% { scale: .97; } 50% { scale: 1.05; } }
@@ -588,7 +575,6 @@ dialog.player::backdrop { background: rgba(8, 5, 24, .86); backdrop-filter: blur
   .ledger .sub { display: none; }
   .av { width: 48px; height: 48px; }
 }
-@media (hover: none) { .arrow { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .blob, .glow, .loader, .l-glow { animation: none; }
@@ -604,7 +590,6 @@ dialog.player::backdrop { background: rgba(8, 5, 24, .86); backdrop-filter: blur
 </style>
 </head>
 <body>
-
 
 <div id="bar" aria-hidden="true"></div>
 
@@ -816,7 +801,6 @@ const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg>';
 const EXT = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2H2v10h10V9M8 2h4v4M12 2L6.5 7.5"/></svg>';
 const FS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-const CHEV = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 root.style.overflow = "hidden"; /* unlocked when the loader ends */
 
@@ -860,9 +844,7 @@ $("#cats").innerHTML = SITE.categories.map((cat, i) => `
   <section class="cat${cat.tall ? " tall" : ""}" data-cat="${i}" style="--c1:${cat.c1};--c2:${cat.c2};--ratio:${cat.ratio};--w:${cat.tall ? "clamp(148px, 40vw, 200px)" : "clamp(270px, 74vw, 400px)"}">
     <div class="cat-head rv"><span class="dot"></span><h3>${esc(cat.name)}</h3><small>${cat.items.length} ${cat.items.length === 1 ? "video" : "videos"}</small></div>
     <div class="rail rv">
-      <div class="arrow l off"><button type="button" aria-label="Scroll ${esc(cat.name)} left">${CHEV("M15 5l-7 7 7 7")}</button></div>
       <div class="track" tabindex="-1">${cat.items.map(it => cardHTML(it, cat)).join("")}</div>
-      <div class="arrow r off"><button type="button" aria-label="Scroll ${esc(cat.name)} right">${CHEV("M9 5l7 7-7 7")}</button></div>
     </div>
   </section>`).join("");
 
@@ -940,9 +922,7 @@ $("#links").innerHTML = SITE.contacts.filter(c => c.url).map(c => `
   function update(rail) {
     const t = rail.querySelector(".track");
     const max = t.scrollWidth - t.clientWidth;
-    const atL = t.scrollLeft < 4, atR = max < 4 || t.scrollLeft > max - 4;
-    rail.querySelector(".arrow.l").classList.toggle("off", atL);
-    rail.querySelector(".arrow.r").classList.toggle("off", atR);
+    const atL = t.scrollLeft < 8, atR = max < 8 || t.scrollLeft > max - 8;
     rail.classList.toggle("fl", !atL);
     rail.classList.toggle("fr", !atR);
   }
@@ -950,9 +930,6 @@ $("#links").innerHTML = SITE.contacts.filter(c => c.url).map(c => `
 
   rails.forEach(rail => {
     const t = rail.querySelector(".track");
-    const go = dir => t.scrollBy({ left: dir * t.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
-    rail.querySelector(".arrow.l button").addEventListener("click", () => go(-1));
-    rail.querySelector(".arrow.r button").addEventListener("click", () => go(1));
     t.addEventListener("scroll", () => update(rail), { passive: true });
     update(rail);
 
