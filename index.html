@@ -1,6 +1,27 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Nava Editor</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Short form and motion graphics editor for YouTube creators. 4 years of experience in Premiere Pro and After Effects. Edits for Doutor Shorts (1M+ subscribers).">
+<meta name="theme-color" content="#0c0a18">
+<link rel="canonical" href="https://navakss.github.io/Portif-lio-Nava/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nava">
+<meta property="og:title" content="Nava | Short Form &amp; Motion Graphics Editor">
+<meta property="og:description" content="Short form and motion graphics editor for YouTube creators. 4 years of experience in Premiere Pro and After Effects. Edits for Doutor Shorts (1M+ subscribers).">
+<meta property="og:url" content="https://navakss.github.io/Portif-lio-Nava/">
+<meta property="og:image" content="https://navakss.github.io/Portif-lio-Nava/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nava, short form and motion graphics editor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nava | Short Form &amp; Motion Graphics Editor">
+<meta name="twitter:description" content="Short form and motion graphics editor for YouTube creators. 4 years of experience in Premiere Pro and After Effects. Edits for Doutor Shorts (1M+ subscribers).">
+<meta name="twitter:image" content="https://navakss.github.io/Portif-lio-Nava/og-image.jpg">
+<link rel="icon" href="media/icon-pr.png" type="image/png">
+<title>Nava | Short Form &amp; Motion Graphics Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
@@ -398,8 +419,10 @@ video:-webkit-full-screen { object-fit: contain !important; background: #000; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 2rem; align-items: end; }
 .contact h2 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; line-height: 1.02; max-width: 15ch; }
 .contact .links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.25rem; padding-bottom: 4.5rem; }
-.contact .btn { background: var(--c, #fff); color: #14102e; border-color: transparent; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
-.contact .btn:hover { background: #fff; border-color: transparent; color: #14102e; box-shadow: 0 6px 0 rgba(0, 0, 0, .35), 0 16px 28px -10px var(--c, #fff); }
+.contact .btn { display: inline-flex; align-items: center; gap: .6rem; background: var(--c, #fff); color: var(--fg, #14102e); border-color: rgba(255, 255, 255, .22); box-shadow: 0 4px 0 rgba(0, 0, 0, .45); }
+.contact .btn svg { width: 20px; height: 20px; flex: none; }
+.contact .btn img { height: 18px; width: auto; flex: none; display: block; }
+.contact .btn:hover { background: var(--c, #fff); border-color: rgba(255, 255, 255, .5); color: var(--fg, #14102e); filter: brightness(1.15); box-shadow: 0 6px 0 rgba(0, 0, 0, .45), 0 16px 28px -10px var(--c, #fff); }
 .contact .btn:active { box-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
 .contact :focus-visible { outline-color: #fff; }
 .btn small { font-weight: 500; opacity: 0.7; font-size: 0.85rem; }
@@ -545,6 +568,9 @@ dialog.player::backdrop { background: rgba(8, 5, 24, .86); backdrop-filter: blur
   .ae .curve, .ae .label, .ae .hd, .ae .dot { opacity: 1; stroke-dashoffset: 0; }
 }
 </style>
+</head>
+<body>
+
 
 <div id="bar" aria-hidden="true"></div>
 
@@ -735,11 +761,11 @@ const SITE = {
     { name: "Doutor Shorts", handle: "@doutorshortsbr", count: "1.05M", videos: "1.1k", avatar: "media/avatar-doutor-shorts.jpg", url: "https://www.youtube.com/@doutorshortsbr", c1: "#ff5a4d", c2: "#ffc21a" },
     { name: "NIKO", handle: "@SoyNicoBlox1", count: "3.03K", videos: "19", avatar: "media/avatar-niko.jpg", url: "https://www.youtube.com/@SoyNicoBlox1", c1: "#19c9e0", c2: "#6a3df0" }
   ],
+  /* icon: "tiktok" | "youtube" | "discord" (white logo files in media/). */
   contacts: [
-    { label: "TikTok", note: "@fx.navaa", url: "https://www.tiktok.com/@fx.navaa", color: "#ffc21a" },
-    { label: "Instagram", note: "@__nava", url: "https://www.instagram.com/__nava", color: "#ff7fd0" },
-    { label: "YT Jobs", note: "", url: "https://ytjobs.co/talent/profile/630441?r=660", color: "#3fe0f2" },
-    { label: "Discord", note: "", url: "", color: "#8fffbd" } /* add a Discord username or invite link to show this one */
+    { label: "TikTok", note: "@fx.navaa", url: "https://www.tiktok.com/@fx.navaa", color: "#0b0b12", fg: "#fff", icon: "tiktok" },
+    { label: "Discord", note: "fxnava", url: "https://discord.com/channels/@me", color: "#5865f2", fg: "#fff", icon: "discord" },
+    { label: "YT Jobs", note: "", url: "https://ytjobs.co/talent/profile/630441?r=660", color: "#e5322d", fg: "#fff", icon: "youtube" }
   ]
 };
 /* ===== End of content. ===== */
@@ -810,8 +836,13 @@ $("#ledger").innerHTML = SITE.clients.map((c, i) => `
     <span class="who">${esc(c.name)}<small>${esc(c.handle)} · ${esc(c.videos)} videos</small></span><span class="num">${esc(c.count)}</span><span class="sub">subscribers</span>
   </a></li>`).join("");
 
+const ICONS = {
+  tiktok: '<img src="media/ic-tiktok.png" alt="" width="20" height="20">',
+  discord: '<img src="media/ic-discord.png" alt="" width="24" height="18">',
+  youtube: '<img src="media/ic-youtube.png" alt="" width="24" height="18">'
+};
 $("#links").innerHTML = SITE.contacts.filter(c => c.url).map(c => `
-  <a class="btn" style="--c:${c.color}" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}${c.note ? ` <small>${esc(c.note)}</small>` : ""}</a>`).join("");
+  <a class="btn" style="--c:${c.color};--fg:${c.fg || "#14102e"}" href="${esc(c.url)}" target="_blank" rel="noopener">${ICONS[c.icon] || ""}${esc(c.label)}${c.note ? ` <small>${esc(c.note)}</small>` : ""}</a>`).join("");
 
 /* Headline: split into words so they rise one by one after the loader. */
 (function () {
@@ -1226,5 +1257,5 @@ function gaze(svg, vx, vy) {
   })(t0);
 })();
 </script>
-
-</body></html>
+</body>
+</html>
