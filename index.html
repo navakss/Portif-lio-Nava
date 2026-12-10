@@ -226,11 +226,11 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; text-wrap: ba
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 25%, transparent 78%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 25%, transparent 78%);
 }
-.blob { position: absolute; z-index: -1; border-radius: 50%; filter: blur(80px); opacity: calc(var(--o, .5) * var(--blobs)); animation: drift var(--t, 22s) ease-in-out infinite alternate; pointer-events: none; }
-.blob.b1 { width: 540px; height: 540px; background: var(--cyan); left: -160px; top: -180px; }
-.blob.b2 { width: 480px; height: 480px; background: var(--pink); right: -140px; top: 40px; --t: 26s; --o: .42; }
-.blob.b3 { width: 400px; height: 400px; background: var(--yellow); left: 34%; bottom: -200px; --t: 19s; --o: .45; }
-.blob.b4 { width: 440px; height: 440px; background: var(--violet); right: 26%; bottom: -240px; --t: 24s; --o: .32; }
+.blob { position: absolute; z-index: -1; border-radius: 50%; filter: blur(80px); transition: background-color .6s linear; opacity: calc(var(--o, .5) * var(--blobs)); animation: drift var(--t, 22s) ease-in-out infinite alternate; pointer-events: none; }
+.blob.b1 { width: 540px; height: 540px; background: var(--amb1, var(--cyan)); left: -160px; top: -180px; }
+.blob.b2 { width: 480px; height: 480px; background: var(--amb2, var(--pink)); right: -140px; top: 40px; --t: 26s; --o: .42; }
+.blob.b3 { width: 400px; height: 400px; background: var(--amb3, var(--yellow)); left: 34%; bottom: -200px; --t: 19s; --o: .45; }
+.blob.b4 { width: 440px; height: 440px; background: var(--amb4, var(--violet)); right: 26%; bottom: -240px; --t: 24s; --o: .32; }
 @keyframes drift { to { transform: translate(70px, -50px) scale(1.14); } }
 
 .hero-grid {
@@ -258,10 +258,15 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; text-wrap: ba
 
 .reel { position: relative; width: min(100%, 400px); margin-inline: auto; }
 .glow {
-  position: absolute; inset: -4% -10%; z-index: -1; border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--cyan), var(--blue), var(--violet), var(--pink), var(--yellow), var(--cyan));
-  filter: blur(46px); opacity: .6; animation: spin 16s linear infinite;
+  position: absolute; inset: -8% -16%; z-index: -1; border-radius: 40%;
+  background:
+    radial-gradient(circle at 16% 18%, var(--amb1, var(--cyan)), transparent 58%),
+    radial-gradient(circle at 84% 18%, var(--amb2, var(--pink)), transparent 58%),
+    radial-gradient(circle at 16% 84%, var(--amb3, var(--violet)), transparent 58%),
+    radial-gradient(circle at 84% 84%, var(--amb4, var(--yellow)), transparent 58%);
+  filter: blur(54px); opacity: .85; animation: ambBreathe 7s ease-in-out infinite;
 }
+@keyframes ambBreathe { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
 .tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
 .frame {
   position: relative; aspect-ratio: 3 / 4;
@@ -365,7 +370,18 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; text-wrap: ba
 .arrow button:active { transform: translateY(2px); }
 .arrow svg { width: 18px; height: 18px; }
 
+@keyframes glowMove { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes glowBreathe { 0%, 100% { scale: .97; } 50% { scale: 1.05; } }
+.card::before {
+  content: ""; position: absolute; left: 3%; right: 3%; top: 8px; z-index: -1; aspect-ratio: var(--ratio, 16 / 9);
+  border-radius: 20px; pointer-events: none;
+  background: linear-gradient(115deg, var(--c1), var(--c2), var(--c1), var(--c2), var(--c1)); background-size: 200% 100%;
+  filter: blur(24px); opacity: .42; transition: opacity .5s ease;
+}
+.card.vis::before, .card:not(.live)::before { animation: glowMove 7s linear infinite, glowBreathe 5s ease-in-out infinite; }
+.card:hover::before, .card:focus-visible::before { opacity: .85; }
 .card {
+  position: relative; isolation: isolate;
   flex: 0 0 var(--w); min-width: 0; scroll-snap-align: start;
   display: block; padding: 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; text-decoration: none; cursor: pointer;
   -webkit-user-drag: none;
@@ -1115,6 +1131,7 @@ function gaze(svg, vx, vy) {
         if (!v.src) v.src = v.dataset.src;
         if (!reduce) v.play().catch(() => {});
       } else if (fsEl() !== v && !v.controls) v.pause();
+      const card = v.closest(".card"); if (card) card.classList.toggle("vis", en.isIntersecting);
     }), { threshold: 0.3, rootMargin: "120px 0px" });
     vids.forEach(v => io.observe(v));
   } else if (!reduce) {
@@ -1211,6 +1228,45 @@ function gaze(svg, vx, vy) {
   btn.addEventListener("click", toggle);
   ["play", "pause", "volumechange"].forEach(ev => v.addEventListener(ev, paint));
   paint();
+
+  /* Ambient light: the glow and the header lights take the colors of the showreel as it plays. */
+  (function () {
+    if (reduce) return;
+    const hero = $("#top"), cv = document.createElement("canvas"), N = 12;
+    cv.width = N; cv.height = N;
+    const cx = cv.getContext("2d", { willReadFrequently: true });
+    const base = [[25, 201, 224], [255, 95, 196], [106, 61, 240], [255, 194, 26]];
+    const cur = base.map(c => c.slice());
+    let timer = 0, dead = false;
+    function boost(r, g, b, i) {
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      if (mx < 40) return null;                       /* near black: keep the previous color */
+      const k = 215 / mx;                               /* normalise brightness */
+      let R = r * k, G = g * k, B = b * k;
+      const m = (R + G + B) / 3, sat = 1.6;             /* push saturation */
+      R = Math.max(0, Math.min(255, m + (R - m) * sat)); G = Math.max(0, Math.min(255, m + (G - m) * sat)); B = Math.max(0, Math.min(255, m + (B - m) * sat));
+      const chroma = (mx - mn) / mx, w = Math.max(0, 1 - chroma / 0.3) * 0.65;  /* grey or white scenes lean on the brand palette */
+      return [R + (base[i][0] - R) * w, G + (base[i][1] - G) * w, B + (base[i][2] - B) * w];
+    }
+    function sample() {
+      if (dead || v.paused || v.readyState < 2) return;
+      try {
+        cx.drawImage(v, 0, 0, N, N);
+        const d = cx.getImageData(0, 0, N, N).data, h = N / 2, q = [[0, 0], [h, 0], [0, h], [h, h]];
+        q.forEach(([qx, qy], i) => {
+          let r = 0, g = 0, b = 0, n = 0;
+          for (let y = qy; y < qy + h; y++) for (let x = qx; x < qx + h; x++) { const p = (y * N + x) * 4; r += d[p]; g += d[p + 1]; b += d[p + 2]; n++; }
+          const t = boost(r / n, g / n, b / n, i);
+          if (t) for (let c = 0; c < 3; c++) cur[i][c] += (t[c] - cur[i][c]) * 0.28;
+          hero.style.setProperty("--amb" + (i + 1), `rgb(${cur[i].map(Math.round).join(",")})`);
+        });
+      } catch (e) { dead = true; clearInterval(timer); }  /* a blocked frame read keeps the default colors */
+    }
+    const start = () => { clearInterval(timer); timer = setInterval(sample, 180); };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) start(); else clearInterval(timer); }), { threshold: 0.05 }).observe(hero);
+    } else start();
+  })();
 
   /* Gentle 3D tilt that follows the cursor. */
   const reel = $("#reel"), tilt = $("#tilt");
