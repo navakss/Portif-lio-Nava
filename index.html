@@ -282,7 +282,22 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; text-wrap: ba
 .sound svg { width: 16px; height: 16px; }
 
 /* ---------- Work: one carousel per format ---------- */
-.work { background: var(--surface); padding-block: 5.5rem 6rem; }
+.work { position: relative; isolation: isolate; overflow: hidden; background: var(--surface); padding-block: 5.5rem 6rem; }
+.work > .wrap { position: relative; z-index: 1; }
+.px { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.px > div { position: absolute; inset: -30% 0; will-change: transform; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.px .l-grid { background-image: linear-gradient(var(--grid-dot) 1px, transparent 1px), linear-gradient(90deg, var(--grid-dot) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 15%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 50%, #000 15%, transparent 72%); }
+.px i { position: absolute; display: block; }
+.px .b { border-radius: 50%; filter: blur(90px); opacity: calc(var(--o, .5) * var(--blobs)); }
+.px .b1 { width: 520px; height: 520px; background: var(--cyan); left: -8%; top: 14%; --o: .55; }
+.px .b2 { width: 480px; height: 480px; background: var(--pink); right: -6%; top: 42%; --o: .5; }
+.px .b3 { width: 440px; height: 440px; background: var(--violet); left: 30%; top: 70%; --o: .5; }
+.px .s { border: 2px solid; opacity: .32; }
+.px .s1 { width: 210px; height: 210px; border-radius: 50%; border-color: var(--violet); left: 5%; top: 20%; }
+.px .s2 { width: 150px; height: 150px; border-radius: 28px; border-color: var(--cyan); right: 7%; top: 36%; rotate: 18deg; }
+.px .s3 { width: 110px; height: 110px; border-radius: 50%; border-color: var(--pink); right: 16%; top: 74%; }
+.px .s4 { width: 90px; height: 90px; border-radius: 22px; border-color: var(--yellow); left: 12%; top: 64%; rotate: -14deg; }
+.px .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--cyan)); box-shadow: 0 0 18px var(--c, var(--cyan)); opacity: .7; }
 .work-top { margin-bottom: 3rem; }
 .work h2, .clients h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.05; }
 .work-top p { margin-top: 0.6rem; color: var(--muted); max-width: 32rem; }
@@ -329,12 +344,15 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; text-wrap: ba
 .track.drag { scroll-snap-type: none; user-select: none; }
 @media (hover: hover) { .track { scroll-snap-type: none; } }
 .arrow {
-  position: absolute; top: 0; bottom: 0; z-index: 3; width: calc(var(--bleed, 0px) + 72px);
+  position: absolute; top: 0; bottom: 0; z-index: 3; width: 84px;
   display: flex; align-items: center; pointer-events: none;
   opacity: 0; transition: opacity .25s ease;
 }
-.arrow.l { left: calc(-1 * var(--bleed, 0px)); justify-content: flex-end; padding-right: 8px; background: linear-gradient(90deg, var(--surface) 40%, transparent); }
-.arrow.r { right: calc(-1 * var(--bleed, 0px)); justify-content: flex-start; padding-left: 8px; background: linear-gradient(270deg, var(--surface) 40%, transparent); }
+.arrow.l { left: calc(-1 * var(--bleed, 0px)); justify-content: flex-start; padding-left: max(14px, env(safe-area-inset-left)); }
+.arrow.r { right: calc(-1 * var(--bleed, 0px)); justify-content: flex-end; padding-right: max(14px, env(safe-area-inset-right)); }
+.track { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); }
+.rail.fl .track { --fl: 96px; }
+.rail.fr .track { --fr: 96px; }
 .arrow.off { display: none; }
 .rail:hover .arrow, .rail:focus-within .arrow { opacity: 1; }
 .arrow button {
@@ -649,6 +667,11 @@ dialog.player::backdrop { background: rgba(8, 5, 24, .86); backdrop-filter: blur
 
 <main>
   <section class="work" id="work">
+    <div class="px" aria-hidden="true">
+      <div class="l-grid" data-f=".08"></div>
+      <div data-f=".2"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i></div>
+      <div data-f=".34"><i class="s s1"></i><i class="s s2"></i><i class="s s3"></i><i class="s s4"></i><i class="dot" style="left:22%;top:34%"></i><i class="dot" style="--c:var(--pink);right:26%;top:30%"></i><i class="dot" style="--c:var(--yellow);left:46%;top:84%"></i></div>
+    </div>
     <div class="wrap">
       <div class="work-top rv">
         <h2>Selected work</h2>
@@ -862,6 +885,27 @@ $("#links").innerHTML = SITE.contacts.filter(c => c.url).map(c => `
   addEventListener("resize", () => { setBleed(); updateAll(); });
   const rails = [...document.querySelectorAll(".rail")];
 
+  /* Parallax: the background layers drift slower than the videos, vertically with the page and sideways with the rows. */
+  const work = $("#work"), layers = [...work.querySelectorAll(".px > div")];
+  let sx = 0, queued = false;
+  function paint() {
+    queued = false;
+    const r = work.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const mid = r.top + r.height / 2 - innerHeight / 2;
+    layers.forEach(l => {
+      const f = parseFloat(l.dataset.f);
+      l.style.transform = `translate3d(${(-sx * f).toFixed(1)}px, ${(-mid * f).toFixed(1)}px, 0)`;
+    });
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  if (!reduce) {
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    $("#cats").addEventListener("scroll", e => { if (e.target.classList && e.target.classList.contains("track")) { sx = e.target.scrollLeft; queue(); } }, true);
+    queue();
+  }
+
   /* Filter chips: show one style at a time, or all of them. */
   const chips = [...document.querySelectorAll("#filters .chip")], secs = [...document.querySelectorAll(".cat")];
   chips.forEach(chip => chip.addEventListener("click", () => {
@@ -873,14 +917,18 @@ $("#links").innerHTML = SITE.contacts.filter(c => c.url).map(c => `
       sec.classList.remove("in");
       if (show) { void sec.offsetWidth; sec.classList.add("in"); sec.querySelector(".track").scrollLeft = 0; }
     });
+    sx = 0; queue();
     requestAnimationFrame(() => { setBleed(); updateAll(); });
   }));
 
   function update(rail) {
     const t = rail.querySelector(".track");
     const max = t.scrollWidth - t.clientWidth;
-    rail.querySelector(".arrow.l").classList.toggle("off", t.scrollLeft < 4);
-    rail.querySelector(".arrow.r").classList.toggle("off", max < 4 || t.scrollLeft > max - 4);
+    const atL = t.scrollLeft < 4, atR = max < 4 || t.scrollLeft > max - 4;
+    rail.querySelector(".arrow.l").classList.toggle("off", atL);
+    rail.querySelector(".arrow.r").classList.toggle("off", atR);
+    rail.classList.toggle("fl", !atL);
+    rail.classList.toggle("fr", !atR);
   }
   function updateAll() { rails.forEach(update); }
 
